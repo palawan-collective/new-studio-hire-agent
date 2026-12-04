@@ -1,0 +1,43 @@
+name: Studio acceptance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: studio
+          POSTGRES_PASSWORD: studio-test-only
+          POSTGRES_DB: studio
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U studio -d studio"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      STUDIO_ENV: development
+      DATABASE_URL: postgresql://studio:studio-test-only@127.0.0.1:5432/studio
+      STUDIO_TEST_URL: http://127.0.0.1:3000
+      STUDIO_TEST_ADMIN_EMAIL: fixture-admin@example.invalid
+      STUDIO_TEST_ADMIN_PASSWORD: isolated-test-password
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_origins.py
+      - run: python build.py
+      - run: python server.py migrate
+      - run: STUDIO_ADMIN_EMAIL="$STUDIO_TEST_ADMIN_EMAIL" STUDIO_ADMIN_PASSWORD="$STUDIO_TEST_ADMIN_PASSWORD" python server.py admin
+      - run: gunicorn --bind 127.0.0.1:3000 app:app > /tmp/studio-test.log 2>&1 &
+      - run: curl --retry 12 --retry-connrefused -fsS http://127.0.0.1:3000/api/health
+      - run: python tests/acceptance.py
+      - run: python tests/recovery.py
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs

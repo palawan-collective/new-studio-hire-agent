@@ -1,0 +1,220 @@
+{
+  "heading": "What would you like to accomplish today?",
+  "subtitle": "Choose an application or get step-by-step help from the Studio Guide.",
+  "accent": "#D6001C",
+  "currency": "PHP",
+  "theme": "dark",
+  "logo": "assets/logo.webp",
+  "hero": "assets/hero.webp",
+  "apps": [
+    {
+      "id": 1,
+      "name": "Website Builder",
+      "desc": "Build and edit websites",
+      "icon": "Website",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 2,
+      "name": "Personal Assistant",
+      "desc": "Manage your daily work",
+      "icon": "Agents",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 3,
+      "name": "Marketing Studio",
+      "desc": "Create campaigns and content",
+      "icon": "Tools",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 4,
+      "name": "Bangka Studio",
+      "desc": "Photo, vector and PDF editing",
+      "icon": "Creative",
+      "image": "",
+      "enabled": true,
+      "url": "https://studio.palawancollective.com/",
+      "category": "creative",
+      "status": "free"
+    },
+    {
+      "id": 5,
+      "name": "Lead Finder",
+      "desc": "Find and qualify new customers",
+      "icon": "Team",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 6,
+      "name": "Document Studio",
+      "desc": "Proposals, reports and business docs",
+      "icon": "Documents",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 7,
+      "name": "Social Studio",
+      "desc": "Manage and schedule social media",
+      "icon": "Tools",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 8,
+      "name": "Research",
+      "desc": "Find, summarize and analyze information",
+      "icon": "Research",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    },
+    {
+      "id": 9,
+      "name": "Automations",
+      "desc": "Automate repetitive work and business flows",
+      "icon": "Automations",
+      "image": "",
+      "enabled": false,
+      "url": "",
+      "status": "coming-soon"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Your creative workspace",
+      "body": "One workspace. Three powerful creative editors."
+    }
+  ],
+  "nav": [
+    "Home",
+    "Tools",
+    "Projects",
+    "Agents",
+    "Automations",
+    "Integrations",
+    "AI & Models",
+    "Storage",
+    "Team",
+    "Help",
+    "Settings",
+    "Checkout",
+    "Orders",
+    "Admin"
+  ],
+  "plan": {
+    "name": "Studio Launch Plan",
+    "free": true,
+    "PHP": 0,
+    "USD": 0,
+    "EUR": 0,
+    "gcashQR": "",
+    "instructions": ""
+  },
+  "studioEditors": [
+    {
+      "name": "Binturong",
+      "kind": "PhotoCraft",
+      "desc": "Layers, masking, retouching and graphics.",
+      "slug": "binturong",
+      "image": "assets/binturong.webp",
+      "url": "https://studio.palawancollective.com/editors/binturong/",
+      "status": "free"
+    },
+    {
+      "name": "Tandikan",
+      "kind": "VectorCraft",
+      "desc": "Illustration, logos and scalable design.",
+      "slug": "tandikan",
+      "image": "assets/tandikan.webp",
+      "url": "https://studio.palawancollective.com/editors/tandikan/",
+      "status": "free"
+    },
+    {
+      "name": "Pawikan",
+      "kind": "PDFCraft",
+      "desc": "Edit, organize and export PDF files.",
+      "slug": "pawikan",
+      "image": "assets/pawikan.webp",
+      "url": "https://studio.palawancollective.com/editors/pawikan/",
+      "status": "free"
+    }
+  ],
+  "guide": [
+    {
+      "name": "How do I edit a photo?",
+      "description": "Open Bangka Studio and choose Binturong. Open your photo, use the editing tools, then export a copy. Keep your original file.",
+      "keys": "photo image binturong picture crop"
+    },
+    {
+      "name": "How do I create a logo?",
+      "description": "Open Tandikan, create a new design, add shapes and text, then export your design as SVG or an image.",
+      "keys": "logo vector tandikan design"
+    },
+    {
+      "name": "How do I edit a PDF?",
+      "description": "Open Pawikan and select a PDF from your device. Use the available page tools and export the result.",
+      "keys": "pdf pawikan document"
+    },
+    {
+      "name": "How do I get free access?",
+      "description": "Select Get access on the home page. The launch plan costs zero. Continue to Studio to choose an editor.",
+      "keys": "free checkout payment access gcash price"
+    },
+    {
+      "name": "How do I save my work?",
+      "description": "Export your work from the editor to your device. You can then upload the exported file in Storage. Project records do not automatically save editor files.",
+      "keys": "save storage download export project"
+    },
+    {
+      "name": "Can I use the other tools?",
+      "description": "Only published tools are available. Coming soon cards indicate tools that are not yet connected.",
+      "keys": "tools agents automations future"
+    },
+    {
+      "name": "How do I upload or download a file?",
+      "description": "Open Storage, sign in and choose a file to upload. Use Preview to check the file and Download to save a copy to your device.",
+      "keys": "upload download file preview storage"
+    },
+    {
+      "name": "What if an editor will not load?",
+      "description": "Open the editor in an updated browser with graphics acceleration enabled. Give large editor files time to load. If it stalls, refresh the editor tab and check your connection.",
+      "keys": "slow stuck troubleshooting loading error browser webassembly"
+    }
+  ],
+  "categories": [
+    {
+      "id": "creative",
+      "name": "Creative"
+    }
+  ],
+  "website": {
+    "footer": "",
+    "contact": "agent@merqato.digital",
+    "announcement": "",
+    "title": "MerQato Studio",
+    "description": "Your tropical creative workspace",
+    "font": "Inter",
+    "favicon": "assets/logo.webp",
+    "workspace": "Palawan Workspace"
+  }
+}
