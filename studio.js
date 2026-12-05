@@ -223,10 +223,16 @@ async function setPreferences(theme, currency) {
   render();
 }
 
+function allApps() {
+  const apps = state().apps;
+  if (apps.some(a=>a.id===10)) return apps;
+  return [{id:10, name:'MerQato Everyday Tools', desc:'Convert files, edit PDFs, prepare documents and get everyday work done — privately, in your browser.', icon:'Tools', enabled:true, url:'https://tools.merqato.digital', category:'tools', status:'free'}, ...apps];
+}
+
 function home() {
   const site = state();
   const heroArt = mediaURL(site.hero) || 'assets/hero.webp';
-  const catalogue = site.apps;
+  const catalogue = allApps();
   const toolPage = settings.page === 'Tools';
   const popularTools = [
     {title:'Convert a file', desc:'Pick a format and convert in your browser', url:'https://tools.merqato.digital/#/pick'},
@@ -866,7 +872,7 @@ const actions = {
   checkout, activate, quick:data=>quickEditor(Number(data.id)),
   guide:data=>guide(data.question),
   theme:()=>setPreferences(document.body.classList.contains('light')?'dark':'light',currentCurrency()),
-  application:data=>application(state().apps.find(a=>a.id===Number(data.id))),
+  application:data=>application(allApps().find(a=>a.id===Number(data.id))),
   logout:async()=>{
     await api('auth','POST',{action:'logout'});await Promise.all([reloadSession(),reloadPublic()]);navigate('Home');
   },
