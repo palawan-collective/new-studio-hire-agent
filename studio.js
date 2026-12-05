@@ -201,7 +201,11 @@ function render() {
   document.querySelector('meta[name=description]')?.setAttribute('content', site.website?.description || '');
   document.querySelector('link[rel=icon]')?.setAttribute('href', mediaURL(site.website?.favicon) || 'assets/logo.webp');
   const nav = [...site.nav.filter(n => n !== 'Admin'), ...(administrator() ? ['Admin'] : [])];
-  $('#nav').innerHTML = nav.map(n => `<button data-nav="${e(n)}" ${settings.page === n ? 'class="active" aria-current="page"' : ''}>${ico(n)}<span>${e(site.navLabels?.[n] || n)}</span></button>`).join('');
+  const navItems = nav.map(n => `<button data-nav="${e(n)}" ${settings.page === n ? 'class="active" aria-current="page"' : ''}>${ico(n)}<span>${e(site.navLabels?.[n] || n)}</span></button>`);
+  const freeTools = `<a href="https://tools.merqato.digital" target="_blank" rel="noopener" style="text-align:left;border:0;background:none;display:flex;align-items:center;gap:13px;padding:13px 16px;color:inherit;text-decoration:none;min-height:44px">${ico('Tools')}<span>Free tools</span></a>`;
+  const toolsIndex = nav.indexOf('Tools');
+  navItems.splice(toolsIndex >= 0 ? toolsIndex + 1 : Math.min(1, navItems.length), 0, freeTools);
+  $('#nav').innerHTML = navItems.join('');
   if (settings.page === 'Admin') {
     if (administrator()) adminPage();
     else navigate('Home');
