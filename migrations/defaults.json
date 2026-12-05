@@ -1,12 +1,34 @@
 {
-  "heading": "What would you like to accomplish today?",
-  "subtitle": "Choose an application or get step-by-step help from the Studio Guide.",
+  "heading": "What would you like to do today?",
+  "subtitle": "Simple tools for everyday life, work and business.",
   "accent": "#D6001C",
   "currency": "PHP",
   "theme": "dark",
   "logo": "assets/logo.webp",
   "hero": "assets/hero.webp",
   "apps": [
+    {
+      "id": 10,
+      "name": "MerQato Everyday Tools",
+      "desc": "Convert files, edit PDFs, prepare documents and get everyday work done — privately, in your browser.",
+      "icon": "Tools",
+      "image": "",
+      "enabled": true,
+      "url": "https://tools.merqato.digital",
+      "category": "tools",
+      "status": "free"
+    },
+    {
+      "id": 4,
+      "name": "Bangka Studio",
+      "desc": "Photo, vector and PDF editing",
+      "icon": "Creative",
+      "image": "",
+      "enabled": true,
+      "url": "https://studio.palawancollective.com/",
+      "category": "creative",
+      "status": "free"
+    },
     {
       "id": 1,
       "name": "Website Builder",
@@ -36,17 +58,6 @@
       "enabled": false,
       "url": "",
       "status": "coming-soon"
-    },
-    {
-      "id": 4,
-      "name": "Bangka Studio",
-      "desc": "Photo, vector and PDF editing",
-      "icon": "Creative",
-      "image": "",
-      "enabled": true,
-      "url": "https://studio.palawancollective.com/",
-      "category": "creative",
-      "status": "free"
     },
     {
       "id": 5,
@@ -101,8 +112,8 @@
   ],
   "sections": [
     {
-      "title": "Your creative workspace",
-      "body": "One workspace. Three powerful creative editors."
+      "title": "Your workspace",
+      "body": "Everyday tools and creative editors in one place."
     }
   ],
   "nav": [
@@ -202,6 +213,10 @@
     }
   ],
   "categories": [
+    {
+      "id": "tools",
+      "name": "Everyday Tools"
+    },
     {
       "id": "creative",
       "name": "Creative"

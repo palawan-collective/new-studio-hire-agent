@@ -228,18 +228,29 @@ function home() {
   const heroArt = mediaURL(site.hero) || 'assets/hero.webp';
   const catalogue = site.apps;
   const toolPage = settings.page === 'Tools';
+  const popularTools = [
+    {title:'Convert a file', desc:'Pick a format and convert in your browser', url:'https://tools.merqato.digital/#/pick'},
+    {title:'Compress a PDF', desc:'Reduce PDF file size quickly', url:'https://tools.merqato.digital/tools/compress-pdf'},
+    {title:'Scan a document', desc:'OCR and scan to text or PDF', url:'https://tools.merqato.digital/tools/scan'},
+    {title:'Remove a background', desc:'Make backgrounds transparent', url:'https://tools.merqato.digital/tools/remove-background'},
+    {title:'Make an ID photo', desc:'Passport and ID photo sizes', url:'https://tools.merqato.digital/tools/passport-photo'},
+    {title:'Convert audio to text', desc:'Transcribe audio and video files', url:'https://tools.merqato.digital/tools/transcribe'}
+  ];
   main.innerHTML = `<section class="hero" id="hero">
     <div class="top">${button(document.body.classList.contains('light') ? '☾' : '☀','theme','aria-label="Toggle theme"')}
     <select id="currency" aria-label="Currency">${currencies.map(c => `<option ${c===currentCurrency()?'selected':''}>${c}</option>`).join('')}</select>
     ${button(signedIn() ? 'Account' : 'Sign in',signedIn() ? 'settings' : 'auth')}</div>
     <div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>${e(site.heading)}</h1><p>${e(site.subtitle)}</p>
-    <form id="heroGuide" class="prompt"><span class="ico" aria-hidden="true">✦</span><input name="question" aria-label="Ask the Studio Guide" placeholder="Ask the Studio Guide for help"><button class="red" aria-label="Get help">➤</button></form>
+    <form id="heroGuide" class="prompt"><span class="ico" aria-hidden="true">✦</span><input name="question" aria-label="Find a tool or tell us what you need" placeholder="Find a tool or tell us what you need..."><button class="red" aria-label="Get help">➤</button></form>
     <div class="suggestions">${['Edit a photo','Design a logo','Edit a PDF'].map((title,index)=>button(title,'quick',`data-id="${index}"`)).join('')}</div>
     </section><div class="content">${site.website?.announcement ? `<p class="notice">${e(site.website.announcement)}</p>`:''}
-    <div class="sectionline"><h2>${toolPage ? 'Tool catalogue' : 'Your applications'}</h2></div>
+    <div class="sectionline"><h2>Popular tools</h2></div>
+    <div class="grid">${popularTools.map(p=>`<article class="tile"><span class="ico">${ico('Tools')}</span><h3>${e(p.title)}</h3><p>${e(p.desc)}</p><a class="arrow" style="display:inline-grid;place-items:center;text-decoration:none" href="${e(p.url)}" target="_blank" rel="noopener" aria-label="Open ${e(p.title)}">→</a></article>`).join('')}</div>
+    <div class="sectionline" style="margin-top:24px"><h2>${toolPage ? 'Tool catalogue' : 'Your applications'}</h2></div>
     <div class="launchbar"><div><strong>${e(site.plan.name)}</strong><small>${site.entitled ? 'Free access is active.' : 'Free account access during launch.'}</small></div>${button(site.entitled ? 'View access' : price() + ' · Get access','checkout','class="red"')}</div>
     ${toolPage && site.categories?.length ? select('Category','category',Object.fromEntries(site.categories.map(c=>[c.id,c.name])), '', 'All categories') : ''}
-    <div class="grid" id="catalogue">${cards(catalogue)}</div>
+    <div class="grid" id="catalogue">${cards(catalogue.filter(a=>a.id===10 || a.id===4))}</div>
+    <details class="panel" style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Coming soon</summary><div class="grid" style="margin-top:12px">${cards(catalogue.filter(a=>a.id!==10 && a.id!==4))}</div></details>
     ${site.sections.map(s=>`<section class="panel"><h3>${e(s.title)}</h3><p class="sub">${e(s.body)}</p></section>`).join('')}
     <footer>${e(site.website?.footer || '')} ${site.website?.contact ? `<a href="mailto:${e(site.website.contact)}">${e(site.website.contact)}</a>` : ''}</footer></div>`;
   $('#hero').style.backgroundImage = `linear-gradient(90deg,#071721 18%,#071721b5 48%,#07172110),linear-gradient(0deg,#071017 0%,transparent 68%),url("${heroArt}")`;
