@@ -235,12 +235,12 @@ function home() {
   const catalogue = allApps();
   const toolPage = settings.page === 'Tools';
   const popularTools = [
-    {title:'Convert a file', desc:'Pick a format and convert in your browser', url:'https://tools.merqato.digital/#/pick'},
-    {title:'Compress a PDF', desc:'Reduce PDF file size quickly', url:'https://tools.merqato.digital/tools/compress-pdf'},
-    {title:'Scan a document', desc:'OCR and scan to text or PDF', url:'https://tools.merqato.digital/tools/scan'},
-    {title:'Remove a background', desc:'Make backgrounds transparent', url:'https://tools.merqato.digital/tools/remove-background'},
-    {title:'Make an ID photo', desc:'Passport and ID photo sizes', url:'https://tools.merqato.digital/tools/passport-photo'},
-    {title:'Convert audio to text', desc:'Transcribe audio and video files', url:'https://tools.merqato.digital/tools/transcribe'}
+    {title:'Convert a file', desc:'Pick a format and convert in your browser', url:'https://tools.merqato.digital/#tools'},
+    {title:'Compress a PDF', desc:'Reduce PDF file size quickly', url:'https://tools.merqato.digital/compress-pdf/'},
+    {title:'Scan a document', desc:'OCR and scan to text or PDF', url:'https://tools.merqato.digital/document-scanner/'},
+    {title:'Remove a background', desc:'Make backgrounds transparent', url:'https://tools.merqato.digital/remove-background/'},
+    {title:'Make an ID photo', desc:'Passport and ID photo sizes', url:'https://tools.merqato.digital/passport-photo-maker/'},
+    {title:'Convert audio to text', desc:'Transcribe audio and video files', url:'https://tools.merqato.digital/audio-to-text/'}
   ];
   main.innerHTML = `<section class="hero" id="hero">
     <div class="top">${button(document.body.classList.contains('light') ? '☾' : '☀','theme','aria-label="Toggle theme"')}
